@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12"><title>KOROX Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">K</span><span>KOROX</span></a><a class="admin-link" href="index.html">← Back to site</a></header>
+  <main class="admin-main">
+    <section id="loginPanel" class="login-panel">
+      <div class="eyebrow"><span class="pulse"></span> PRIVATE AREA</div>
+      <h1>Admin <span class="gradient-text">access.</span></h1>
+      <p class="muted">Sign in with the administrator account you created in Supabase.</p>
+      <form id="loginForm" class="admin-form">
+        <label>Email<input type="email" id="email" autocomplete="username" required placeholder="you@example.com"></label>
+        <label>Password<input type="password" id="password" autocomplete="current-password" required placeholder="Your password"></label>
+        <button class="primary-btn full" type="submit">Sign in <span>→</span></button>
+        <p id="loginMessage" class="form-message"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="dashboard-head"><div><div class="eyebrow small">CONTROL CENTER</div><h1>Dashboard<span class="gradient-text">.</span></h1><p class="muted">Manage the content displayed on your public KOROX page.</p></div><button class="secondary-btn" id="logoutBtn">Sign out</button></div>
+      <div class="stats-row"><div class="stat-card"><strong id="totalItems">0</strong><span>Total items</span></div><div class="stat-card"><strong id="promptCount">0</strong><span>AI prompts</span></div><div class="stat-card"><strong id="gameCount">0</strong><span>Games</span></div><div class="stat-card"><strong id="appCount">0</strong><span>Apps</span></div></div>
+      <div class="admin-columns">
+        <section class="admin-card">
+          <div class="card-title"><div><div class="eyebrow small">CONTENT MANAGER</div><h2 id="editorTitle">Add content</h2></div><span class="card-icon">＋</span></div>
+          <form id="contentForm" class="admin-form">
+            <input type="hidden" id="itemId">
+            <label>Content type<select id="itemType"><option value="prompt">AI Prompt</option><option value="game">Android Game</option><option value="app">Application</option></select></label>
+            <label>Title<input id="itemTitle" required maxlength="90" placeholder="e.g. Cinematic portrait prompt"></label>
+            <label>Description<textarea id="itemDescription" rows="2" maxlength="220" placeholder="A short description"></textarea></label>
+            <label>Image URL <span class="muted">(optional)</span><input id="itemImage" type="url" placeholder="https://..."></label>
+            <label>Link URL <span class="muted">(Play Store / website)</span><input id="itemUrl" type="url" placeholder="https://..."></label>
+            <label id="promptLabel">Prompt text<textarea id="itemPrompt" rows="5" placeholder="Write the AI prompt here..."></textarea></label>
+            <div class="form-actions"><button class="primary-btn" type="submit" id="saveItemBtn">Save item <span>✓</span></button><button class="secondary-btn hidden" type="button" id="cancelEdit">Cancel</button></div>
+            <p id="contentMessage" class="form-message"></p>
+          </form>
+        </section>
+        <section class="admin-card">
+          <div class="card-title"><div><div class="eyebrow small">YOUR LIBRARY</div><h2>Manage content</h2></div><span class="card-icon">▤</span></div>
+          <div id="adminItems" class="admin-items"><p class="muted">Loading...</p></div>
+        </section>
+      </div>
+      <section class="admin-card socials-manager">
+        <div class="card-title"><div><div class="eyebrow small">SOCIAL PROFILES</div><h2>Manage social links</h2></div><span class="card-icon">↗</span></div>
+        <form id="socialForm" class="social-form">
+          <input type="hidden" id="socialId">
+          <label>Platform<input id="socialPlatform" required placeholder="Instagram"></label>
+          <label>Display label<input id="socialLabel" required placeholder="@korox45"></label>
+          <label>URL<input id="socialUrl" type="url" required placeholder="https://..."></label>
+          <button class="primary-btn" type="submit">Save social link <span>✓</span></button>
+          <button class="secondary-btn hidden" type="button" id="cancelSocial">Cancel</button>
+        </form>
+        <div id="adminSocials" class="admin-items"></div>
+      </section>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script>
+</body>
+</html>

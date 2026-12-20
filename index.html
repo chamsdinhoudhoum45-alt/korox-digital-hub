@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="KOROX — AI prompts, Android games, useful apps and social links.">
+  <title>KOROX — Your Digital Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">K</span><span>KOROX</span></a>
+    <nav class="nav-links">
+      <a href="#explore" data-i18n="explore">Explore</a>
+      <a href="#socials" data-i18n="socials">Socials</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="langToggle" aria-label="Switch language">عربي</button>
+      <a class="admin-link" href="admin.html" data-i18n="admin">Admin</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">YOUR DIGITAL HUB</span></div>
+      <h1><span data-i18n="heroLine1">Discover.</span><br><span class="gradient-text" data-i18n="heroLine2">Create. Play.</span></h1>
+      <p data-i18n="heroDesc">A hand-picked collection of AI prompts, Android games, useful apps and my online spaces.</p>
+      <a class="primary-btn" href="#explore"><span data-i18n="exploreHub">Explore the hub</span><span>↘</span></a>
+      <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+      <div class="hero-glow"></div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow small" data-i18n="collection">THE COLLECTION</div><h2 data-i18n="exploreTitle">Explore the hub</h2></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search content..." data-i18n-placeholder="search"></div>
+      </div>
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab active" data-category="all" data-i18n="all">All</button>
+        <button class="tab" data-category="prompt">AI Prompts</button>
+        <button class="tab" data-category="game" data-i18n="games">Games</button>
+        <button class="tab" data-category="app" data-i18n="apps">Apps</button>
+      </div>
+      <div id="contentGrid" class="content-grid">
+        <div class="loading-card"><div class="loader"></div><span data-i18n="loading">Loading content...</span></div>
+      </div>
+      <p id="emptyState" class="empty-state hidden" data-i18n="empty">Nothing here yet. Check back soon!</p>
+    </section>
+
+    <section class="social-section" id="socials">
+      <div><div class="eyebrow small" data-i18n="stayConnected">STAY CONNECTED</div><h2 data-i18n="followTitle">Find me online.</h2><p data-i18n="followDesc">Follow my channels and keep up with new projects.</p></div>
+      <div id="socialGrid" class="social-grid"><span class="muted" data-i18n="socialLoading">Social links will appear here.</span></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">K</span><span>KOROX</span></a><span data-i18n="footer">Made to explore what's next.</span><span>© <span id="year"></span> KOROX</span></footer>
+
+  <dialog id="promptDialog" class="prompt-dialog">
+    <div class="dialog-head"><span class="eyebrow small">KOROX PROMPT</span><button class="icon-btn" id="closeDialog">✕</button></div>
+    <h3 id="dialogTitle"></h3><p id="dialogDescription" class="muted"></p>
+    <pre id="dialogPrompt"></pre><button class="primary-btn full" id="copyPrompt">Copy prompt <span>⧉</span></button>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
